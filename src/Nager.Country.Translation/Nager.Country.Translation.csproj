@@ -30,14 +30,14 @@
 
   <ItemGroup>
     <None Include="..\..\LICENSE.md" Pack="true" PackagePath="LICENSE.md" />
-    <None Include="README.md" Pack="true" PackagePath="\" />
+    <None Include="README.md" Pack="true" PackagePath="/" />
   </ItemGroup>
 
   <ItemGroup>
     <None Include="..\..\doc\icon.png">
       <Pack>true</Pack>
       <Visible>false</Visible>
-      <PackagePath></PackagePath>
+      <PackagePath>/</PackagePath>
     </None>
   </ItemGroup>
 
