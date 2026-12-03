@@ -79,7 +79,7 @@ jobs:
   export:
     name: Export countries and attach to release
 
-    runs-on: windows-latest
+    runs-on: ubuntu-latest
     timeout-minutes: 15
 
     permissions:
@@ -87,22 +87,27 @@ jobs:
 
     steps:
     - uses: actions/checkout@v6
-    - name: Setup .NET
+
+    - name: Setup .NET 10.0
       uses: actions/setup-dotnet@v5
       with:
         dotnet-version: 10.0.x
-    - name: Install project dependencies
-      working-directory: ./src
-      run: dotnet restore
+
+    - name: Restore dependencies
+      working-directory: src
+      run: dotnet restore Nager.Country.Export/Nager.Country.Export.csproj
+
     - name: Build
-      working-directory: ./src
-      run: dotnet build Nager.Country.Export/Nager.Country.Export.csproj --configuration Release --no-restore --output ${{ runner.temp }}
+      working-directory: src
+      run: dotnet build Nager.Country.Export/Nager.Country.Export.csproj --configuration Release --no-restore --output ${{ runner.temp }}/export-tool
+
     - name: Export Countries
-      shell: pwsh
+      working-directory: ${{ runner.temp }}
       run: |
-        cd $env:RUNNER_TEMP
-        ./Nager.Country.Export.exe
-        Compress-Archive -Path export/*.json -DestinationPath countries.zip
+        dotnet export-tool/Nager.Country.Export.dll
+        cd export
+        zip -q ../countries.zip *.json
+
     - name: Upload binaries to release
       uses: svenstaro/upload-release-action@v2
       with:
