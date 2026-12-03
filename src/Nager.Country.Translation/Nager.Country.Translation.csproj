@@ -3,7 +3,7 @@
   <PropertyGroup>
     <Authors>Tino Hager</Authors>
     <Company>nager.at</Company>
-    <Description>Get country translations and language translations for Nager.Country</Description>
+    <Description>Translations for Nager.Country: names of 250 countries and territories in 49 languages, names of 184 ISO 639-1 languages, lookup of a country by its localized name and translation via CultureInfo with fallback language. Compiled into the assembly, no web requests.</Description>
 
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
@@ -14,11 +14,12 @@
 
     <PackageIcon>icon.png</PackageIcon>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageReleaseNotes></PackageReleaseNotes>
-    <PackageProjectUrl>https://github.com/nager/Nager.Country</PackageProjectUrl>
-    <PackageTags>Country CountryInfo ISO3166 ISO-3166-1_Alpha2 ISO-3166-1_Alpha3 ISO639 ISO-639-1 globalization localization</PackageTags>
+    <PackageProjectUrl>https://github.com/nager-code/Nager.Country</PackageProjectUrl>
+    <PackageTags>country countries translation localization i18n country-names language-names iso3166 iso639 iso-639-1 globalization</PackageTags>
 
-    <RepositoryUrl>https://github.com/nager/Nager.Country</RepositoryUrl>    
+    <RepositoryUrl>https://github.com/nager-code/Nager.Country</RepositoryUrl>    
 
     <TargetFrameworks>net48;netstandard2.0;netstandard2.1;net9.0;net10.0</TargetFrameworks>
   </PropertyGroup>
@@ -29,6 +30,7 @@
 
   <ItemGroup>
     <None Include="..\..\LICENSE.md" Pack="true" PackagePath="LICENSE.md" />
+    <None Update="README.md" Pack="true" PackagePath="\" />
   </ItemGroup>
 
   <ItemGroup>
