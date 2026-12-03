@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1280px; height: 640px; }
+  body {
+    font-family: 'Inter', sans-serif;
+    color: #1f1a14;
+    background:
+      radial-gradient(circle at 250px 320px, rgba(189,118,37,0.16) 0, rgba(189,118,37,0.05) 300px, rgba(189,118,37,0) 460px),
+      linear-gradient(135deg, #fdfaf5 0%, #f6efe4 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(31,26,20,0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(31,26,20,0.045) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .globe-wrap {
+    position: absolute; left: 90px; top: 150px; width: 320px; height: 320px;
+    filter: drop-shadow(0 16px 32px rgba(120,70,15,0.22));
+  }
+  .globe-wrap::before {
+    content: ''; position: absolute; left: 3%; top: 3%; width: 94%; height: 94%;
+    border-radius: 50%; background: #ffffff;
+  }
+  .globe { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .content { position: absolute; left: 490px; top: 84px; right: 80px; }
+  .eyebrow {
+    font-size: 18px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+    color: #a8641c;
+  }
+  h1 { font-size: 84px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; margin-top: 18px; }
+  h1 span { color: #bd7625; }
+  .sub { font-size: 27px; line-height: 1.4; color: rgba(31,26,20,0.72); margin-top: 22px; max-width: 690px; }
+  .code {
+    margin-top: 34px; padding: 18px 22px; border-radius: 12px;
+    background: #ffffff; border: 1px solid rgba(31,26,20,0.10); box-shadow: 0 6px 20px rgba(120,70,15,0.08);
+    font-family: 'JetBrains Mono', monospace; font-size: 19px; line-height: 1.6; color: #1f1a14;
+    width: 690px;
+  }
+  .code .k { color: #a8641c; }
+  .code .s { color: #3f7d3a; }
+  .code .c { color: rgba(31,26,20,0.50); }
+  .stats { display: flex; gap: 44px; margin-top: 34px; }
+  .stat b { display: block; font-size: 40px; font-weight: 800; letter-spacing: -0.02em; color: #1f1a14; }
+  .stat span { font-size: 17px; color: rgba(31,26,20,0.62); }
+  .footer {
+    position: absolute; left: 80px; right: 80px; bottom: 44px;
+    display: flex; justify-content: space-between; font-size: 18px; color: rgba(31,26,20,0.55);
+  }
+  .footer .tags span { margin-left: 22px; }
+  .bar { position: absolute; left: 0; right: 0; top: 0; height: 6px; background: #bd7625; }
+</style></head>
+<body>
+  <div class="grid"></div>
+  <div class="bar"></div>
+  <div class="globe-wrap"><img class="globe" src="icon.svg"></div>
+  <div class="content">
+    <div class="eyebrow">Open-source .NET library</div>
+    <h1>Nager<span>.</span>Country</h1>
+    <p class="sub">Country data for .NET: ISO codes, names, currencies, borders and translations.</p>
+    <div class="code">
+      <span class="k">var</span> country = countryProvider.GetCountry(<span class="s">"de"</span>);<br>
+      <span class="c">// Germany · DEU · 276 · Europe · EUR · .de · +49</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>250</b><span>countries &amp; territories</span></div>
+      <div class="stat"><b>164</b><span>ISO 4217 currencies</span></div>
+      <div class="stat"><b>49</b><span>translation languages</span></div>
+    </div>
+  </div>
+  <div class="footer">
+    <div>github.com/nager-code/Nager.Country</div>
+    <div class="tags"><span>NuGet</span><span>JSON</span><span>MIT</span></div>
+  </div>
+</body></html>
